@@ -75,13 +75,36 @@
   .is-ending .ring .prog{stroke:var(--gold); filter:drop-shadow(0 0 14px rgba(255,176,32,.55))}
   @keyframes trackPulse{50%{stroke:#FFEFC9}}
 
-  .pet{position:absolute; left:50%; top:9%; width:62%; transform:translateX(-50%);
-       animation:bob 4.2s ease-in-out infinite;
+  .pet-wrap{position:absolute; left:50%; top:9%; width:62%; transform:translateX(-50%);
+            cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .pet{display:block; width:100%; animation:bob 4.2s ease-in-out infinite;
        filter:drop-shadow(0 8px 16px rgba(175,115,80,.16))}
   .is-paused .pet{animation-play-state:paused}
   .is-ending .pet{animation:wiggle .7s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
-  @keyframes wiggle{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+  /* 小动作 */
+  .pupils{transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+  .pet-wrap.look-l .pupils{transform:translate(-5px,1px)}
+  .pet-wrap.look-r .pupils{transform:translate(5px,1px)}
+  .pet-wrap.look-u .pupils{transform:translate(0,-3px)}
+  .pet-wrap.giggle .eyes-open{display:none!important}
+  .pet-wrap.giggle .eyes-happy{display:block!important}
+  .pet-wrap.giggle .mouth-smile{display:none!important}
+  .pet-wrap.giggle .mouth-happy{display:block!important}
+  .pet-wrap.hop{animation:hop .6s ease}
+  @keyframes hop{
+    0%,100%{transform:translateX(-50%) translateY(0)}
+    35%{transform:translateX(-50%) translateY(-15px) scale(1.03)}
+    65%{transform:translateX(-50%) translateY(-4px)}
+  }
+  .pet-wrap.tilt{animation:tilt .95s ease}
+  @keyframes tilt{
+    0%,100%{transform:translateX(-50%) rotate(0)}
+    30%{transform:translateX(-50%) rotate(-5deg)}
+    70%{transform:translateX(-50%) rotate(4deg)}
+  }
 
   .eyes-sleep,.eyes-open,.eyes-happy,.mouth-sleep,.mouth-smile,.mouth-happy{display:none}
   .is-idle .eyes-open{display:block}
@@ -235,11 +258,12 @@
   .group:first-of-type{border-top:none}
   .group h3{margin:0 0 8px;font-size:13px;font-weight:600;color:#8A7060;letter-spacing:.5px}
   .seg{display:flex;gap:6px;background:#F7EADF;padding:4px;border-radius:14px}
-  .seg button{
+  .seg button,.seg label{
     flex:1;border:none;background:transparent;padding:9px 6px;border-radius:11px;
     font-size:13.5px;color:#8A7060;cursor:pointer;font-weight:500;
+    display:flex;align-items:center;justify-content:center;
   }
-  .seg button.on{background:#fff;color:#C2663A;font-weight:600;box-shadow:0 2px 8px rgba(190,140,105,.14)}
+  .seg button.on,.seg label.on{background:#fff;color:#C2663A;font-weight:600;box-shadow:0 2px 8px rgba(190,140,105,.14)}
   .fileline{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:#A08C7E}
   .filebtn{
     flex:0 0 auto;background:#fff;border:1px solid #F0DDCD;color:#8A6A5C;
@@ -273,6 +297,8 @@
   .switch input:checked + span{background:#FFB08A}
   .switch input:checked + span::after{transform:translateX(19px)}
   .tip{font-size:11.5px;color:#B4A094;line-height:1.6;margin:10px 0 0}
+  .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0 0 0 0);white-space:nowrap;border:0}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -296,6 +322,7 @@
         <circle class="prog" id="prog" cx="160" cy="160" r="146"/>
       </svg>
 
+      <div class="pet-wrap" id="petWrap">
       <svg class="pet" id="petSvg" viewBox="0 0 300 300" aria-hidden="true" data-skin="bear">
         <defs>
           <radialGradient id="bodyBear" cx="32%" cy="22%" r="86%">
@@ -432,12 +459,14 @@
           <path d="M204 158 l6 -5" stroke="#5B463B" stroke-width="3.4" stroke-linecap="round"/>
         </g>
         <g class="eyes-open">
-          <ellipse cx="112" cy="157" rx="15.5" ry="18.5" fill="#4A3830"/>
-          <ellipse cx="188" cy="157" rx="15.5" ry="18.5" fill="#4A3830"/>
-          <circle cx="106" cy="149" r="6" fill="#fff"/>
-          <circle cx="117" cy="163.5" r="2.4" fill="#fff" opacity=".85"/>
-          <circle cx="182" cy="149" r="6" fill="#fff"/>
-          <circle cx="193" cy="163.5" r="2.4" fill="#fff" opacity=".85"/>
+          <g class="pupils">
+            <ellipse cx="112" cy="157" rx="15.5" ry="18.5" fill="#4A3830"/>
+            <ellipse cx="188" cy="157" rx="15.5" ry="18.5" fill="#4A3830"/>
+            <circle cx="106" cy="149" r="6" fill="#fff"/>
+            <circle cx="117" cy="163.5" r="2.4" fill="#fff" opacity=".85"/>
+            <circle cx="182" cy="149" r="6" fill="#fff"/>
+            <circle cx="193" cy="163.5" r="2.4" fill="#fff" opacity=".85"/>
+          </g>
         </g>
         <g class="eyes-happy">
           <path d="M98 164 q14 -17 28 0" fill="none" stroke="#4A3830" stroke-width="6" stroke-linecap="round"/>
@@ -466,6 +495,7 @@
           <path class="sparkle" d="M234 46 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
         </g>
       </svg>
+      </div>
 
       <div class="readout" id="readout">--:--</div>
       <div class="done-label" id="doneLabel">时间到啦！</div>
@@ -519,10 +549,10 @@
     <div class="seg" id="cdSeg">
       <button data-v="none">安静</button>
       <button data-v="box">八音盒</button>
-      <button data-v="custom">我的歌</button>
+      <label data-v="custom">我的歌<input class="vh" type="file" id="cdFile" accept="audio/*"></label>
     </div>
     <div class="fileline">
-      <label class="filebtn">选择音频<input type="file" id="cdFile" accept="audio/*" hidden></label>
+      <label class="filebtn" for="cdFile">选择音频</label>
       <span class="fname" id="cdName">未选择</span>
     </div>
   </div>
@@ -531,10 +561,10 @@
     <h3>时间到了</h3>
     <div class="seg" id="endSeg">
       <button data-v="box">八音盒</button>
-      <button data-v="custom">我的歌</button>
+      <label data-v="custom">我的歌<input class="vh" type="file" id="endFile" accept="audio/*"></label>
     </div>
     <div class="fileline">
-      <label class="filebtn">选择音频<input type="file" id="endFile" accept="audio/*" hidden></label>
+      <label class="filebtn" for="endFile">选择音频</label>
       <span class="fname" id="endName">未选择</span>
     </div>
     <div class="slider">
@@ -612,7 +642,7 @@
       presets = $("#presets"), actionsRun = $("#actionsRun"), actionsEnd = $("#actionsEnd"),
       pauseBtn = $("#pauseBtn"), stopBtn = $("#stopBtn"), againBtn = $("#againBtn"),
       doneBtn = $("#doneBtn"), hint = $("#hint"), confetti = $("#confetti"),
-      petSvg = $("#petSvg"), petPicker = $("#petPicker"),
+      petSvg = $("#petSvg"), petPicker = $("#petPicker"), petWrap = $("#petWrap"),
       timeSheet = $("#timeSheet"), timeBackdrop = $("#timeBackdrop"),
       timeInput = $("#timeInput"), timeHint = $("#timeHint"),
       countPanel = $("#countPanel"), clockPanel = $("#clockPanel"), minGrid = $("#minGrid");
@@ -771,10 +801,15 @@
     endS.gain.gain.exponentialRampToValueAtTime(target, t + Math.max(S.fade, 1));
     endS.gain.connect(master);
     if (S.end === "custom" && bufs.end){
+      var norm = 1;
+      if (bufs.endPeak && bufs.endPeak > 0.02) norm = Math.min(2.5, 0.7 / bufs.endPeak);
+      var ng = c.createGain();
+      ng.gain.value = norm;
       endS.src = c.createBufferSource();
       endS.src.buffer = bufs.end;
       endS.src.loop = true;
-      endS.src.connect(endS.gain);
+      endS.src.connect(ng);
+      ng.connect(endS.gain);
       endS.src.start(t);
       endS.timer = null;
     } else {
@@ -811,6 +846,13 @@
       });
     });
   }
+  function peakOf(buf){
+    try {
+      var d = buf.getChannelData(0), p = 0;
+      for (var i = 0; i < d.length; i += 32){ var v = Math.abs(d[i]); if (v > p) p = v; }
+      return p;
+    } catch(e){ return 1; }
+  }
   function decode(blob){
     var c = getAC();
     if (!c) return Promise.reject(new Error("no audio"));
@@ -833,10 +875,11 @@
       var key = which === "cd" ? "cd" : "end";
       decode(f).then(function(buf){
         bufs[key] = buf;
+        bufs[key + "Peak"] = peakOf(buf);
         if (which === "cd"){ S.cdName = f.name; S.cd = "custom"; }
         else { S.endName = f.name; S.end = "custom"; }
         save(); syncUI();
-        toast("选好啦");
+        toast((which === "cd" ? "计时时会放：" : "时间到了会放：") + f.name);
         idbPut(key, f).catch(function(){});   /* 存不下也不影响这次使用 */
       }).catch(function(){ toast("这个格式读不了，换一个试试"); });
   }
@@ -958,6 +1001,7 @@
   }
   function finish(){
     if (tickTimer){ clearInterval(tickTimer); tickTimer = null; }
+    if (S.end === "custom" && !bufs.end) toast("没找到那首歌，先用八音盒");
     var myGen = ++st.gen;
     st.mode = "ending";
     st.remain = 0;
@@ -1025,7 +1069,7 @@
 
   function setSeg(id, v){
     var box = document.getElementById(id);
-    var btns = box.querySelectorAll("button");
+    var btns = box.querySelectorAll("button,label");
     for (var i=0;i<btns.length;i++){
       btns[i].classList.toggle("on", btns[i].getAttribute("data-v") === v);
     }
@@ -1066,18 +1110,24 @@
   backdrop.addEventListener("click", closeSheetFn);
 
   document.getElementById("cdSeg").addEventListener("click", function(e){
-    var b = e.target.closest("button"); if (!b) return;
-    var v = b.getAttribute("data-v");
-    if (v === "custom" && !bufs.cd){ pickFile("cd"); return; }
-    S.cd = v;
-    save(); syncUI();
+    var b = e.target.closest("button");
+    if (b){
+      var v = b.getAttribute("data-v");
+      if (v === "custom" && !bufs.cd){ pickFile("cd"); return; }
+      S.cd = v; save(); syncUI(); return;
+    }
+    var lb = e.target.closest("label[data-v='custom']");
+    if (lb && bufs.cd){ S.cd = "custom"; save(); syncUI(); }
   });
   document.getElementById("endSeg").addEventListener("click", function(e){
-    var b = e.target.closest("button"); if (!b) return;
-    var v = b.getAttribute("data-v");
-    if (v === "custom" && !bufs.end){ pickFile("end"); return; }
-    S.end = v;
-    save(); syncUI();
+    var b = e.target.closest("button");
+    if (b){
+      var v = b.getAttribute("data-v");
+      if (v === "custom" && !bufs.end){ pickFile("end"); return; }
+      S.end = v; save(); syncUI(); return;
+    }
+    var lb = e.target.closest("label[data-v='custom']");
+    if (lb && bufs.end){ S.end = "custom"; save(); syncUI(); }
   });
   $("#cdFile").addEventListener("change", function(){ handleFile("cd"); });
   $("#endFile").addEventListener("change", function(){ handleFile("end"); });
@@ -1094,6 +1144,7 @@
 
   $("#testBtn").addEventListener("click", function(){
     unlock();
+    if (S.end === "custom" && !bufs.end) toast("还没选歌，先放八音盒");
     stopEnd(0.2);
     setTimeout(function(){
       endS.gain = null;
@@ -1202,6 +1253,36 @@
     applyPet(b.getAttribute("data-pet"));
   });
 
+  /* ---------------- 小动作 / 互动 ---------------- */
+  var PET_MOVES = ["look-l","look-r","look-u","giggle","hop","tilt"];
+  var PET_LINES = ["嘿嘿～","痒～","我在呢","陪我玩会儿？","今天也要开心呀"];
+  var moveClear = null;
+
+  function petAction(name){
+    if (!petWrap) return;
+    for (var i = 0; i < PET_MOVES.length; i++) petWrap.classList.remove(PET_MOVES[i]);
+    void petWrap.offsetWidth;
+    petWrap.classList.add(name);
+    clearTimeout(moveClear);
+    var dur = name === "hop" ? 620 : (name === "tilt" ? 980 : 1300);
+    moveClear = setTimeout(function(){ petWrap.classList.remove(name); }, dur);
+  }
+  function petReaction(){
+    petAction(["giggle","hop","tilt","giggle"][Math.floor(Math.random() * 4)]);
+    if (Math.random() < 0.4) toast(PET_LINES[Math.floor(Math.random() * PET_LINES.length)]);
+  }
+  petWrap.addEventListener("click", function(e){ e.stopPropagation(); petReaction(); });
+
+  function idleLoop(){
+    setTimeout(function(){
+      if (st.mode === "idle" && !document.hidden && Math.random() < 0.9){
+        petAction(PET_MOVES[Math.floor(Math.random() * PET_MOVES.length)]);
+      }
+      idleLoop();
+    }, 4000 + Math.random() * 4000);
+  }
+  idleLoop();
+
   /* ---------------- 启动 ---------------- */
   function boot(){
     applyPet(S.pet || "bear");
@@ -1220,7 +1301,11 @@
     }).catch(function(){});
     idbGet("end").then(function(blob){
       if (blob && S.endName) { return decode(blob).then(function(b){ bufs.end = b; }); }
-    }).catch(function(){});
+    }).catch(function(){}).then(function(){
+      if (S.end === "custom" && !bufs.end){
+        $("#endName").textContent = "没找到，请重新选";
+      }
+    });
   }
   boot();
 
