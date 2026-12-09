@@ -1,5 +1,5 @@
-/* 小团子 · 离线缓存 */
-var CACHE = "cuteclock-v1";
+/* 小团子 · 离线缓存（页面走网络优先，断网回落缓存） */
+var CACHE = "cuteclock-v2";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest",
               "./icon-192.png", "./icon-512.png", "./icon-180.png"];
 
@@ -15,6 +15,20 @@ self.addEventListener("activate", function(e){
 });
 self.addEventListener("fetch", function(e){
   if (e.request.method !== "GET") return;
+
+  /* 打开页面：先取新的，失败再用缓存 */
+  if (e.request.mode === "navigate"){
+    e.respondWith(
+      fetch(e.request).then(function(res){
+        var copy = res.clone();
+        caches.open(CACHE).then(function(c){ c.put("./index.html", copy); });
+        return res;
+      }).catch(function(){ return caches.match("./index.html"); })
+    );
+    return;
+  }
+
+  /* 其它资源：缓存优先 */
   e.respondWith(
     caches.match(e.request).then(function(hit){
       if (hit) return hit;
@@ -22,7 +36,7 @@ self.addEventListener("fetch", function(e){
         var copy = res.clone();
         caches.open(CACHE).then(function(c){ c.put(e.request, copy); });
         return res;
-      }).catch(function(){ return caches.match("./index.html"); });
+      });
     })
   );
 });
