@@ -76,23 +76,23 @@
   @keyframes trackPulse{50%{stroke:#FFEFC9}}
 
   .pet{position:absolute; left:50%; top:9%; width:62%; transform:translateX(-50%);
-       animation:bob 4.2s ease-in-out infinite}
+       animation:bob 4.2s ease-in-out infinite;
+       filter:drop-shadow(0 8px 16px rgba(175,115,80,.16))}
   .is-paused .pet{animation-play-state:paused}
   .is-ending .pet{animation:wiggle .7s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
   @keyframes wiggle{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
 
   .eyes-sleep,.eyes-open,.eyes-happy,.mouth-sleep,.mouth-smile,.mouth-happy{display:none}
-  .is-idle .eyes-sleep{display:block}
+  .is-idle .eyes-open{display:block}
   .is-running .eyes-open,.is-paused .eyes-open{display:block}
   .is-ending .eyes-happy{display:block}
-  .is-idle .mouth-sleep{display:block}
+  .is-idle .mouth-smile{display:block}
   .is-running .mouth-smile,.is-paused .mouth-smile{display:block}
   .is-ending .mouth-happy{display:block}
-  .is-running .eyes-open{animation:blink 5.4s infinite; transform-box:fill-box; transform-origin:center}
+  .is-idle .eyes-open,.is-running .eyes-open,.is-paused .eyes-open{animation:blink 5.4s infinite; transform-box:fill-box; transform-origin:center}
   @keyframes blink{0%,92%,100%{transform:scaleY(1)}94%,97%{transform:scaleY(.08)}}
-  .zzz{opacity:0}
-  .is-idle .zzz{opacity:1; animation:zfloat 3.4s ease-in-out infinite}
+  .zzz{display:none}
   @keyframes zfloat{0%{transform:translate(0,6px);opacity:0}30%{opacity:.9}100%{transform:translate(10px,-16px);opacity:0}}
   .sparkle{opacity:0}
   .is-ending .sparkle{animation:spark 1.3s ease-in-out infinite}
@@ -178,11 +178,7 @@
   /* ---------- 形象 ---------- */
   .pet-shape{display:none}
   .pet-shape.on{display:block}
-  .pet-shape.panda-eye{display:none}
-  .is-running .pet-shape.panda-eye.on,
-  .is-paused .pet-shape.panda-eye.on{display:block}
-  .pet[data-skin="panda"] .eyes-sleep path,
-  .pet[data-skin="panda"] .eyes-happy path{stroke:#F8F1EA}
+
   .readout.long{font-size:clamp(19px,5.4vw,28px); letter-spacing:.5px}
 
   /* ---------- 定时面板 ---------- */
@@ -302,150 +298,168 @@
 
       <svg class="pet" id="petSvg" viewBox="0 0 300 300" aria-hidden="true" data-skin="bear">
         <defs>
-          <radialGradient id="bodyBear" cx="34%" cy="26%" r="82%">
-            <stop offset="0" stop-color="#FFE9DA"/><stop offset="52%" stop-color="#FFD0B6"/><stop offset="100%" stop-color="#F6B08C"/>
+          <radialGradient id="bodyBear" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFEDE0"/><stop offset="50%" stop-color="#FFD3B8"/><stop offset="100%" stop-color="#F2A97F"/>
           </radialGradient>
-          <radialGradient id="bodyBunny" cx="34%" cy="26%" r="82%">
-            <stop offset="0" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#F8EBE3"/><stop offset="100%" stop-color="#E2C9BC"/>
+          <radialGradient id="bodyBunny" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#FDF3EC"/><stop offset="100%" stop-color="#E7CEC2"/>
           </radialGradient>
-          <radialGradient id="bodyCat" cx="34%" cy="26%" r="82%">
-            <stop offset="0" stop-color="#FFF7EC"/><stop offset="55%" stop-color="#F7E2CC"/><stop offset="100%" stop-color="#E3C2A4"/>
+          <radialGradient id="bodyCat" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFF9F0"/><stop offset="52%" stop-color="#F8E4CE"/><stop offset="100%" stop-color="#DFBB99"/>
           </radialGradient>
-          <radialGradient id="bodyDog" cx="34%" cy="26%" r="82%">
-            <stop offset="0" stop-color="#FFE9C8"/><stop offset="55%" stop-color="#F9CE94"/><stop offset="100%" stop-color="#E8A45C"/>
+          <radialGradient id="bodyDog" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFEFD2"/><stop offset="52%" stop-color="#F9CE93"/><stop offset="100%" stop-color="#E39C4E"/>
           </radialGradient>
-          <radialGradient id="bodyPanda" cx="34%" cy="26%" r="82%">
-            <stop offset="0" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#FBF7F3"/><stop offset="100%" stop-color="#E7DBD3"/>
+          <radialGradient id="bodyPanda" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#FCF8F4"/><stop offset="100%" stop-color="#E4D7CF"/>
           </radialGradient>
-          <radialGradient id="bodyFox" cx="34%" cy="26%" r="82%">
-            <stop offset="0" stop-color="#FFE3C9"/><stop offset="55%" stop-color="#FFBC8E"/><stop offset="100%" stop-color="#EF8C4D"/>
+          <radialGradient id="bodyFox" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFE7D0"/><stop offset="52%" stop-color="#FFB880"/><stop offset="100%" stop-color="#ED8039"/>
+          </radialGradient>
+          <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FF8E9E" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#FF8E9E" stop-opacity="0"/>
           </radialGradient>
         </defs>
 
-        <!-- ===== 耳朵（在身体后面） ===== -->
+        <!-- ===== 耳朵 ===== -->
         <g class="pet-shape pet-ears" data-pet="bear">
-          <ellipse cx="84" cy="80" rx="31" ry="35" fill="#F7BE9D"/>
-          <ellipse cx="84" cy="84" rx="17" ry="20" fill="#FFB3A7" opacity=".7"/>
-          <ellipse cx="216" cy="80" rx="31" ry="35" fill="#F7BE9D"/>
-          <ellipse cx="216" cy="84" rx="17" ry="20" fill="#FFB3A7" opacity=".7"/>
+          <ellipse cx="78" cy="92" rx="35" ry="37" fill="#F3B78F"/>
+          <ellipse cx="78" cy="96" rx="19" ry="21" fill="#FFC4B8" opacity=".85"/>
+          <ellipse cx="222" cy="92" rx="35" ry="37" fill="#F3B78F"/>
+          <ellipse cx="222" cy="96" rx="19" ry="21" fill="#FFC4B8" opacity=".85"/>
         </g>
         <g class="pet-shape pet-ears" data-pet="bunny">
-          <ellipse cx="110" cy="76" rx="20" ry="58" transform="rotate(-7 110 76)" fill="#F5E4DA"/>
-          <ellipse cx="110" cy="78" rx="11" ry="44" transform="rotate(-7 110 78)" fill="#FFC3C9"/>
-          <ellipse cx="190" cy="76" rx="20" ry="58" transform="rotate(7 190 76)" fill="#F5E4DA"/>
-          <ellipse cx="190" cy="78" rx="11" ry="44" transform="rotate(7 190 78)" fill="#FFC3C9"/>
+          <ellipse cx="106" cy="74" rx="20" ry="62" transform="rotate(-9 106 74)" fill="#F4E2D8"/>
+          <ellipse cx="106" cy="76" rx="11" ry="47" transform="rotate(-9 106 76)" fill="#FFC0C8"/>
+          <ellipse cx="194" cy="74" rx="20" ry="62" transform="rotate(9 194 74)" fill="#F4E2D8"/>
+          <ellipse cx="194" cy="76" rx="11" ry="47" transform="rotate(9 194 76)" fill="#FFC0C8"/>
         </g>
         <g class="pet-shape pet-ears" data-pet="cat">
-          <path d="M70 118 L80 46 L138 82 Z" fill="#E9C7A8"/>
-          <path d="M75 107 L82 62 L124 85 Z" fill="#FFC3C9" opacity=".9"/>
-          <path d="M230 118 L220 46 L162 82 Z" fill="#E9C7A8"/>
-          <path d="M225 107 L218 62 L176 85 Z" fill="#FFC3C9" opacity=".9"/>
+          <path d="M66 122 L80 46 L138 84 Z" fill="#E4BE97" stroke="#E4BE97" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M78 106 L85 64 L123 87 Z" fill="#FFC0C8"/>
+          <path d="M234 122 L220 46 L162 84 Z" fill="#E4BE97" stroke="#E4BE97" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M222 106 L215 64 L177 87 Z" fill="#FFC0C8"/>
         </g>
         <g class="pet-shape pet-ears" data-pet="dog">
-          <path d="M72 112 L84 54 L140 84 Z" fill="#E8A45C"/>
-          <path d="M79 104 L87 67 L126 88 Z" fill="#FFDDB8" opacity=".9"/>
-          <path d="M228 112 L216 54 L160 84 Z" fill="#E8A45C"/>
-          <path d="M221 104 L213 67 L174 88 Z" fill="#FFDDB8" opacity=".9"/>
+          <path d="M68 118 L84 54 L142 86 Z" fill="#E8A45C" stroke="#E8A45C" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M80 102 L88 68 L126 88 Z" fill="#FFDCB4"/>
+          <path d="M232 118 L216 54 L158 86 Z" fill="#E8A45C" stroke="#E8A45C" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M220 102 L212 68 L174 88 Z" fill="#FFDCB4"/>
         </g>
         <g class="pet-shape pet-ears" data-pet="panda">
-          <circle cx="82" cy="78" r="33" fill="#4A3B33"/>
-          <circle cx="218" cy="78" r="33" fill="#4A3B33"/>
+          <circle cx="78" cy="86" r="35" fill="#3E2F2A"/>
+          <circle cx="222" cy="86" r="35" fill="#3E2F2A"/>
         </g>
         <g class="pet-shape pet-ears" data-pet="fox">
-          <path d="M66 110 L78 38 L142 82 Z" fill="#EF8C4D"/>
-          <path d="M75 95 L83 56 L126 82 Z" fill="#FFF0E2" opacity=".95"/>
-          <path d="M234 110 L222 38 L158 82 Z" fill="#EF8C4D"/>
-          <path d="M225 95 L217 56 L174 82 Z" fill="#FFF0E2" opacity=".95"/>
+          <path d="M60 118 L74 36 L140 86 Z" fill="#EF8C4D" stroke="#EF8C4D" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M74 100 L84 56 L128 84 Z" fill="#FFF0E2"/>
+          <path d="M240 118 L226 36 L160 86 Z" fill="#EF8C4D" stroke="#EF8C4D" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M226 100 L216 56 L172 84 Z" fill="#FFF0E2"/>
         </g>
 
         <!-- ===== 身体 ===== -->
         <g class="pet-shape pet-body" data-pet="bear">
-          <ellipse cx="150" cy="164" rx="103" ry="94" fill="url(#bodyBear)"/>
-          <ellipse cx="150" cy="196" rx="62" ry="44" fill="#FFEADF" opacity=".45"/>
-          <path d="M150 68 q-2 -16 10 -22" fill="none" stroke="#9BD8B0" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="161" cy="44" r="6.5" fill="#9BD8B0"/>
-          <ellipse cx="150" cy="183" rx="5.2" ry="4" fill="#8A6455"/>
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyBear)"/>
+          <ellipse cx="150" cy="200" rx="64" ry="44" fill="#FFF0E4" opacity=".4"/>
+          <g transform="translate(76,62) rotate(-12) scale(1.3)">
+            <g fill="#FFC2CE">
+              <circle cx="0" cy="-11" r="7.6"/><circle cx="10" cy="-3" r="7.6"/>
+              <circle cx="6" cy="9" r="7.6"/><circle cx="-6" cy="9" r="7.6"/><circle cx="-10" cy="-3" r="7.6"/>
+            </g>
+            <circle cx="0" cy="0" r="5.6" fill="#FFD166"/>
+            <circle cx="0" cy="0" r="2.2" fill="#F4A83C"/>
+          </g>
         </g>
         <g class="pet-shape pet-body" data-pet="bunny">
-          <ellipse cx="150" cy="164" rx="103" ry="94" fill="url(#bodyBunny)"/>
-          <ellipse cx="150" cy="196" rx="60" ry="42" fill="#FFFFFF" opacity=".6"/>
-          <ellipse cx="150" cy="183" rx="5" ry="3.6" fill="#FF9BA6"/>
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyBunny)"/>
+          <ellipse cx="150" cy="200" rx="62" ry="42" fill="#FFFFFF" opacity=".65"/>
+          <g transform="translate(200,96)">
+            <path d="M0 0 L-17 -10 L-17 10 Z" fill="#9BD8B0"/>
+            <path d="M0 0 L17 -10 L17 10 Z" fill="#9BD8B0"/>
+            <path d="M0 0 L-17 -10 L-17 10 Z" fill="#FFFFFF" opacity=".18"/>
+            <circle cx="0" cy="0" r="5" fill="#7FC98F"/>
+          </g>
         </g>
         <g class="pet-shape pet-body" data-pet="cat">
-          <ellipse cx="150" cy="164" rx="103" ry="94" fill="url(#bodyCat)"/>
-          <ellipse cx="150" cy="196" rx="60" ry="42" fill="#FFF8EF" opacity=".55"/>
-          <g stroke="#D9A984" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75">
-            <path d="M132 112 q7 6 4 12"/>
-            <path d="M150 108 q0 8 0 14"/>
-            <path d="M168 112 q-7 6 -4 12"/>
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyCat)"/>
+          <ellipse cx="150" cy="200" rx="62" ry="42" fill="#FFF8EF" opacity=".55"/>
+          <g stroke="#D9A984" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7">
+            <path d="M132 112 q7 6 4 13"/><path d="M150 108 q0 8 0 15"/><path d="M168 112 q-7 6 -4 13"/>
           </g>
-          <g stroke="#C9A18E" stroke-width="2.6" stroke-linecap="round" opacity=".42">
-            <path d="M82 176 L44 168"/><path d="M82 186 L42 186"/><path d="M82 196 L46 205"/>
-            <path d="M218 176 L256 168"/><path d="M218 186 L258 186"/><path d="M218 196 L254 205"/>
+          <g stroke="#C9A18E" stroke-width="2.6" stroke-linecap="round" opacity=".45">
+            <path d="M92 176 L50 168"/><path d="M92 186 L48 186"/><path d="M92 196 L52 205"/>
+            <path d="M208 176 L250 168"/><path d="M208 186 L252 186"/><path d="M208 196 L248 205"/>
           </g>
-          <path d="M145 181 L155 181 L150 187 Z" fill="#FF9BA6"/>
+          <g transform="translate(74,72)">
+            <path d="M0 -13 L3.6 -3.8 L13 -3.8 L5.4 2 L8.1 11.4 L0 5.6 L-8.1 11.4 L-5.4 2 L-13 -3.8 L-3.6 -3.8 Z" fill="#FFC94D"/>
+          </g>
         </g>
         <g class="pet-shape pet-body" data-pet="dog">
-          <ellipse cx="150" cy="164" rx="103" ry="94" fill="url(#bodyDog)"/>
-          <ellipse cx="150" cy="201" rx="60" ry="42" fill="#FFF9F0" opacity=".95"/>
-          <ellipse cx="150" cy="202" rx="46" ry="29" fill="#FFFFFF" opacity=".65"/>
-          <ellipse cx="150" cy="184" rx="6.2" ry="4.6" fill="#4A3B33"/>
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyDog)"/>
+          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFF9F0" opacity=".96"/>
+          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".6"/>
         </g>
         <g class="pet-shape pet-body" data-pet="panda">
-          <ellipse cx="150" cy="164" rx="103" ry="94" fill="url(#bodyPanda)"/>
-          <ellipse cx="150" cy="196" rx="62" ry="44" fill="#FFFFFF" opacity=".5"/>
-          <ellipse cx="116" cy="154" rx="21" ry="27" transform="rotate(-14 116 154)" fill="#4A3B33"/>
-          <ellipse cx="184" cy="154" rx="21" ry="27" transform="rotate(14 184 154)" fill="#4A3B33"/>
-          <ellipse cx="150" cy="184" rx="6.2" ry="4.6" fill="#3B2F28"/>
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyPanda)"/>
+          <ellipse cx="150" cy="200" rx="64" ry="44" fill="#FFFFFF" opacity=".55"/>
+          <ellipse cx="112" cy="158" rx="22" ry="28" transform="rotate(-12 112 158)" fill="#3E2F2A"/>
+          <ellipse cx="188" cy="158" rx="22" ry="28" transform="rotate(12 188 158)" fill="#3E2F2A"/>
+          <path d="M150 58 q-20 -14 -8 -28 q12 10 8 28" fill="#7FC98F"/>
+          <path d="M152 58 q18 -18 30 -8 q-12 14 -30 8" fill="#9BD8B0"/>
         </g>
         <g class="pet-shape pet-body" data-pet="fox">
-          <ellipse cx="150" cy="164" rx="103" ry="94" fill="url(#bodyFox)"/>
-          <ellipse cx="150" cy="200" rx="58" ry="40" fill="#FFF6EC" opacity=".95"/>
-          <ellipse cx="150" cy="184" rx="6.2" ry="4.6" fill="#3B2F28"/>
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyFox)"/>
+          <ellipse cx="150" cy="202" rx="58" ry="40" fill="#FFF6EC" opacity=".97"/>
+          <path d="M96 146 q-18 20 -8 34 q12 -6 14 -18z" fill="#FFF6EC" opacity=".8"/>
+          <path d="M204 146 q18 20 8 34 q-12 -6 -14 -18z" fill="#FFF6EC" opacity=".8"/>
         </g>
-
         <g class="pet-shape panda-eye" data-pet="panda">
-          <ellipse cx="116" cy="154" rx="12.5" ry="16" transform="rotate(-14 116 154)" fill="#FFFFFF"/>
-          <ellipse cx="184" cy="154" rx="12.5" ry="16" transform="rotate(14 184 154)" fill="#FFFFFF"/>
+          <ellipse cx="112" cy="157" rx="17" ry="21" transform="rotate(-12 112 157)" fill="#FFFFFF"/>
+          <ellipse cx="188" cy="157" rx="17" ry="21" transform="rotate(12 188 157)" fill="#FFFFFF"/>
         </g>
 
         <!-- ===== 共用表情 ===== -->
-        <ellipse cx="86" cy="188" rx="21" ry="13" fill="#FF9E9E" opacity=".42"/>
-        <ellipse cx="214" cy="188" rx="21" ry="13" fill="#FF9E9E" opacity=".42"/>
+        <ellipse cx="78" cy="192" rx="21" ry="12" fill="url(#blush)"/>
+        <ellipse cx="222" cy="192" rx="21" ry="12" fill="url(#blush)"/>
+
+        <ellipse cx="150" cy="186" rx="6" ry="4.5" fill="#7A5A4A"/>
 
         <g class="eyes-sleep">
-          <path d="M100 154 q18 14 36 0" fill="none" stroke="#6B5648" stroke-width="5.5" stroke-linecap="round"/>
-          <path d="M164 154 q18 14 36 0" fill="none" stroke="#6B5648" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M98 160 q14 12 28 0" fill="none" stroke="#5B463B" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M174 160 q14 12 28 0" fill="none" stroke="#5B463B" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M96 158 l-6 -5" stroke="#5B463B" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M204 158 l6 -5" stroke="#5B463B" stroke-width="3.4" stroke-linecap="round"/>
         </g>
         <g class="eyes-open">
-          <ellipse cx="118" cy="153" rx="9.5" ry="12.5" fill="#4F3D33"/>
-          <ellipse cx="182" cy="153" rx="9.5" ry="12.5" fill="#4F3D33"/>
-          <circle cx="121.5" cy="148.5" r="3.4" fill="#fff"/>
-          <circle cx="185.5" cy="148.5" r="3.4" fill="#fff"/>
+          <ellipse cx="112" cy="157" rx="15.5" ry="18.5" fill="#4A3830"/>
+          <ellipse cx="188" cy="157" rx="15.5" ry="18.5" fill="#4A3830"/>
+          <circle cx="106" cy="149" r="6" fill="#fff"/>
+          <circle cx="117" cy="163.5" r="2.4" fill="#fff" opacity=".85"/>
+          <circle cx="182" cy="149" r="6" fill="#fff"/>
+          <circle cx="193" cy="163.5" r="2.4" fill="#fff" opacity=".85"/>
         </g>
         <g class="eyes-happy">
-          <path d="M100 158 q18 -18 36 0" fill="none" stroke="#4F3D33" stroke-width="6" stroke-linecap="round"/>
-          <path d="M164 158 q18 -18 36 0" fill="none" stroke="#4F3D33" stroke-width="6" stroke-linecap="round"/>
+          <path d="M98 164 q14 -17 28 0" fill="none" stroke="#4A3830" stroke-width="6" stroke-linecap="round"/>
+          <path d="M174 164 q14 -17 28 0" fill="none" stroke="#4A3830" stroke-width="6" stroke-linecap="round"/>
         </g>
 
         <g class="mouth-sleep">
-          <ellipse cx="150" cy="199" rx="6.5" ry="8" fill="#C98A76" opacity=".55"/>
+          <path d="M141 199 q4.5 4.5 9 0 q4.5 4.5 9 0" fill="none" stroke="#7A5A4A" stroke-width="3.6" stroke-linecap="round" opacity=".85"/>
         </g>
         <g class="mouth-smile">
-          <path d="M136 197 q14 11 28 0" fill="none" stroke="#8A6455" stroke-width="5" stroke-linecap="round"/>
+          <path d="M139 198 q5.5 6 11 0 q5.5 6 11 0" fill="none" stroke="#7A5A4A" stroke-width="4" stroke-linecap="round"/>
         </g>
         <g class="mouth-happy">
-          <path d="M128 193 q22 29 44 0" fill="#8A6455" stroke="#8A6455" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M138 205 q12 8 24 0" fill="#FF9E9E" opacity=".6"/>
+          <path d="M130 196 q20 26 40 0 z" fill="#8A5E4E"/>
+          <path d="M141 211 q9 8 18 0" fill="#FF9E9E"/>
         </g>
 
-        <!-- 睡觉的 z -->
         <g class="zzz" fill="#C9B2A3" font-family="system-ui,sans-serif" font-weight="700">
           <text x="226" y="230" font-size="24">z</text>
           <text x="248" y="210" font-size="16">z</text>
         </g>
 
-        <!-- 结束的小星星 -->
         <g fill="#FFC94D">
           <path class="sparkle" d="M48 92 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z"/>
           <path class="sparkle" d="M250 128 l3.4 9 9 3.4 -9 3.4 -3.4 9 -3.4 -9 -9 -3.4 9 -3.4z"/>
