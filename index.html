@@ -225,12 +225,12 @@
 
   /* ---------- 形象选择 ---------- */
   .pets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 6px}
-  .pets button{
+  .pets button,.pets label{
     height:66px; border-radius:16px; border:2px solid transparent; background:#fff;
     color:#8A6A5C; font-size:12px; font-weight:500; cursor:pointer;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
   }
-  .pets button span{font-size:25px; line-height:1}
+  .pets button span,.pets label span{font-size:25px; line-height:1}
   .pets-sep{grid-column:1/-1;font-size:11px;color:#B4A094;letter-spacing:1px;margin:8px 0 0;text-align:left}
   .pets button.pup[data-pet="police"]{background:#F2F7FE}
   .pets button.pup[data-pet="fire"]{background:#FEF3F0}
@@ -238,7 +238,7 @@
   .pets button.pup[data-pet="build"]{background:#FDF7E9}
   .pets button.pup[data-pet="water"]{background:#F0FAFA}
   .pets button.pup[data-pet="green"]{background:#F3F9EE}
-  .pets button.on{border-color:#FFB08A;background:#FFF3EA;color:#C2663A;font-weight:600}
+  .pets button.on,.pets label.on{border-color:#FFB08A;background:#FFF3EA;color:#C2663A;font-weight:600}
 
 
   /* ---------- 定时（长计时）视觉 ---------- */
@@ -267,7 +267,13 @@
     transition:left .8s linear, top .8s linear;
     pointer-events:none;
   }
-  .runner .mini{width:100%; height:100%; overflow:visible; display:block}
+  .runner .mini{position:absolute; inset:0; width:100%; height:100%; overflow:visible; display:block}
+  .runner img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain}
+  .custom-pet{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block;
+              animation:bob 4.2s ease-in-out infinite;
+              filter:drop-shadow(0 8px 16px rgba(175,115,80,.16))}
+  .is-paused .custom-pet{animation-play-state:paused}
+  .is-ending .custom-pet{animation:wiggle .7s ease-in-out infinite}
   .runner .body,.runner .head{fill:var(--fur,#F7C09D)}
   .runner .mini-legs rect,.runner .tail{fill:var(--fur2,#E8A578);stroke:var(--fur2,#E8A578)}
   .runner .ears-round circle,.runner .ears-long ellipse,.runner .ears-pointy path{fill:var(--ear,#E8A578)}
@@ -346,6 +352,34 @@
   .tip{font-size:11.5px;color:#B4A094;line-height:1.6;margin:10px 0 0}
   .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
       clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  .mini-btn{
+    border:1px solid #F0DDCD; background:#fff; color:#8A6A5C; font-size:13px;
+    padding:7px 16px; border-radius:999px; cursor:pointer;
+  }
+  .mini-btn:active{transform:scale(.96)}
+
+  /* 页面密码 */
+  .lock{
+    position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center;
+    padding:24px; background:radial-gradient(120% 75% at 50% -10%, #FFFDFA 0%, #FFF4E7 42%, #FFE9D6 100%);
+  }
+  .lockbox{width:min(100%,340px); text-align:center}
+  .lockemoji{font-size:38px; margin-bottom:6px}
+  .lockbox h2{margin:0 0 4px; font-size:20px}
+  .locksub{margin:0 0 16px; font-size:13px; color:#A08C7E}
+  .lockinput{
+    width:100%; font-size:32px; letter-spacing:14px; text-align:center; color:#5B4A40;
+    border:none; border-radius:18px; padding:14px 10px 14px 24px; background:#fff;
+    box-shadow:0 6px 18px rgba(190,140,105,.12); font-variant-numeric:tabular-nums;
+    outline:none;
+  }
+  .lockinput:focus{box-shadow:0 0 0 3px rgba(255,159,104,.28), 0 6px 18px rgba(190,140,105,.12)}
+  .lockerr{min-height:20px; margin:8px 0 4px; font-size:13px; color:#D9534F}
+  .lockcancel{
+    display:block; width:100%; margin-top:10px; border:none; background:transparent;
+    color:#A08C7E; font-size:14px; padding:10px; cursor:pointer;
+  }
   [hidden]{display:none!important}
 </style>
 </head>
@@ -634,10 +668,12 @@
           <path class="sparkle" d="M234 46 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
         </g>
       </svg>
+      <img class="custom-pet" id="customPet" alt="" hidden>
       </div>
 
       <div class="trail" id="trail" hidden></div>
       <div class="runner" id="runner" hidden>
+        <img id="runnerImg" alt="" hidden>
         <svg class="mini" viewBox="0 0 100 84" aria-hidden="true">
           <g class="ears-round">
             <circle cx="62" cy="13" r="8.5"/><circle cx="90" cy="13" r="8.5"/>
@@ -713,6 +749,7 @@
       <button data-pet="build" class="pup"><span>🐶</span>大力</button>
       <button data-pet="water" class="pup"><span>🐶</span>浪花</button>
       <button data-pet="green" class="pup"><span>🐶</span>绿宝</button>
+      <label data-pet="custom" id="customPick"><span>🖼️</span>我的图片<input class="vh" type="file" id="avatarFile" accept="image/*"></label>
     </div>
   </div>
 
@@ -766,6 +803,14 @@
     </div>
   </div>
 
+  <div class="group">
+    <h3>页面密码</h3>
+    <div class="toggle"><span>打开页面时要输入 4 位密码</span>
+      <button class="mini-btn" id="pinBtn">设置</button>
+    </div>
+    <p class="tip" style="margin:6px 0 0">只挡住随手打开的人，不是加密：文件本身仍可被下载。</p>
+  </div>
+
   <p class="tip">
     没有滴答声 · 声音从 0 慢慢变大 · 她随时可以按「抱抱」停下来<br>
     音频只存在这台设备里，不会上传。用 iPad 的 Safari 打开，可以「添加到主屏幕」。
@@ -804,6 +849,18 @@
   <button class="bigstart" id="timeStart">开始</button>
 </aside>
 
+<div class="lock" id="lock" hidden>
+  <div class="lockbox">
+    <div class="lockemoji">🔒</div>
+    <h2 id="lockTitle">小团子</h2>
+    <p class="locksub" id="lockSub">输入 4 位数字密码</p>
+    <input class="lockinput" id="lockInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+    <div class="lockerr" id="lockErr"></div>
+    <button class="bigstart" id="lockGo">打开</button>
+    <button class="lockcancel" id="lockCancel" hidden>取消</button>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -819,7 +876,11 @@
       timeSheet = $("#timeSheet"), timeBackdrop = $("#timeBackdrop"),
       timeInput = $("#timeInput"), timeHint = $("#timeHint"),
       countPanel = $("#countPanel"), clockPanel = $("#clockPanel"), minGrid = $("#minGrid"),
-      stageInner = $(".stage-inner"), trail = $("#trail"), runner = $("#runner");
+      stageInner = $(".stage-inner"), trail = $("#trail"), runner = $("#runner"),
+      customPet = $("#customPet"), runnerImg = $("#runnerImg"), avatarFile = $("#avatarFile"),
+      lock = $("#lock"), lockInput = $("#lockInput"), lockErr = $("#lockErr"),
+      lockGo = $("#lockGo"), lockCancel = $("#lockCancel"),
+      lockTitle = $("#lockTitle"), lockSub = $("#lockSub"), pinBtn = $("#pinBtn");
 
   var RING_C = 2 * Math.PI * 146;
   prog.style.strokeDasharray = RING_C;
@@ -827,7 +888,7 @@
 
   /* ---------------- 设置 ---------------- */
   var DEF = { cd:"box", end:"box", fade:8, vol:55, digits:true, pre:true,
-              cdName:"", endName:"", pet:"bear", clock:"07:00", pickedMin:10 };
+              cdName:"", endName:"", pet:"bear", clock:"07:00", pickedMin:10, pinHash:"" };
   var S = Object.assign({}, DEF);
   try {
     var saved = JSON.parse(localStorage.getItem("cuteclock.settings") || "null");
@@ -1344,6 +1405,7 @@
     $("#endName").textContent = S.endName || "未选择";
     timeInput.value = S.clock || "07:00";
     syncPetUI();
+    syncPinUI();
   }
 
   /* ---------------- 事件 ---------------- */
@@ -1459,13 +1521,36 @@
   /* ---------------- 小伙伴 ---------------- */
   function syncPetUI(){
     if (!petPicker) return;
-    var bs = petPicker.querySelectorAll("button[data-pet]");
+    var bs = petPicker.querySelectorAll("button[data-pet],label[data-pet]");
     for (var i = 0; i < bs.length; i++){
       bs[i].classList.toggle("on", bs[i].getAttribute("data-pet") === S.pet);
     }
   }
+  var avatarUrl = null;
+
+  function showCustomPet(on){
+    if (customPet) customPet.hidden = !on;
+    if (petSvg) petSvg.style.display = on ? "none" : "block";
+  }
+  function applyRunnerCustom(on){
+    if (!runnerImg) return;
+    runnerImg.hidden = !on;
+    var m = runner.querySelector(".mini");
+    if (m) m.style.display = on ? "none" : "block";
+    if (on && avatarUrl) runnerImg.src = avatarUrl;
+  }
   function applyPet(id){
+    if (id === "custom"){
+      if (!avatarUrl) return;
+      customPet.src = avatarUrl;
+      showCustomPet(true);
+      applyRunnerCustom(true);
+      S.pet = "custom"; save(); syncPetUI();
+      return;
+    }
     if (!petSvg || !id) return;
+    showCustomPet(false);
+    applyRunnerCustom(false);
     var shapes = petSvg.querySelectorAll(".pet-shape");
     for (var i = 0; i < shapes.length; i++){
       shapes[i].classList.toggle("on", shapes[i].getAttribute("data-pet") === id);
@@ -1511,7 +1596,9 @@
   });
   petPicker.addEventListener("click", function(e){
     var b = e.target.closest("button[data-pet]"); if (!b) return;
-    applyPet(b.getAttribute("data-pet"));
+    var id = b.getAttribute("data-pet");
+    if (id === "custom") return;      /* 由 label 直接唤起图片选择 */
+    applyPet(id);
   });
 
   /* ---------------- 小动作 / 互动 ---------------- */
@@ -1544,6 +1631,74 @@
   }
   idleLoop();
 
+  /* ---------------- 自定义形象 ---------------- */
+  avatarFile.addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (avatarUrl){ try { URL.revokeObjectURL(avatarUrl); } catch(e){} }
+    avatarUrl = URL.createObjectURL(f);
+    applyPet("custom");
+    toast("形象换好啦");
+    idbPut("avatar", f).catch(function(){});
+  });
+
+  /* ---------------- 页面密码 ---------------- */
+  var lockMode = "unlock";
+  function hashPin(p){
+    var h = 5381;
+    for (var i = 0; i < p.length; i++){ h = ((h << 5) + h) + p.charCodeAt(i); h = h | 0; }
+    return String(h);
+  }
+  function syncPinUI(){
+    if (pinBtn) pinBtn.textContent = S.pinHash ? "关闭" : "设置";
+  }
+  function showLock(mode){
+    lockMode = mode || "unlock";
+    lockInput.value = "";
+    lockErr.textContent = "";
+    if (lockMode === "set"){
+      lockTitle.textContent = "设置密码";
+      lockSub.textContent = "输入 4 位数字，下次打开页面时用";
+      lockCancel.hidden = false;
+      lockGo.textContent = "保存";
+    } else {
+      lockTitle.textContent = "小团子";
+      lockSub.textContent = "输入 4 位数字密码";
+      lockCancel.hidden = true;
+      lockGo.textContent = "打开";
+    }
+    lock.hidden = false;
+    setTimeout(function(){ try { lockInput.focus(); } catch(e){} }, 120);
+  }
+  function confirmLock(){
+    var v = lockInput.value || "";
+    if (!/^\d{4}$/.test(v)){ lockErr.textContent = "要 4 位数字"; return; }
+    if (lockMode === "set"){
+      S.pinHash = hashPin(v); save(); syncPinUI();
+      lock.hidden = true;
+      toast("密码已设置");
+      return;
+    }
+    if (hashPin(v) === S.pinHash){
+      try { sessionStorage.setItem("cc.unlocked", "1"); } catch(e){}
+      lock.hidden = true;
+    } else {
+      lockErr.textContent = "密码不对，再试一次";
+      lockInput.value = "";
+    }
+  }
+  lockGo.addEventListener("click", confirmLock);
+  lockInput.addEventListener("keydown", function(e){ if (e.key === "Enter") confirmLock(); });
+  lockCancel.addEventListener("click", function(){ lock.hidden = true; });
+  pinBtn.addEventListener("click", function(){
+    if (S.pinHash){
+      S.pinHash = ""; save(); syncPinUI(); toast("已关闭页面密码");
+    } else {
+      closeSheetFn();
+      showLock("set");
+    }
+  });
+
   /* ---------------- 启动 ---------------- */
   function boot(){
     applyPet(S.pet || "bear");
@@ -1555,6 +1710,17 @@
         readout.textContent = "";
       }
     }, 5000);
+
+    idbGet("avatar").then(function(blob){
+      if (!blob) return;
+      avatarUrl = URL.createObjectURL(blob);
+      if (S.pet === "custom") applyPet("custom");
+    }).catch(function(){});
+
+    /* 页面密码 */
+    var unlocked = false;
+    try { unlocked = sessionStorage.getItem("cc.unlocked") === "1"; } catch(e){}
+    if (S.pinHash && !unlocked) showLock("unlock");
 
     /* 读取上次选的音频（能读就读，读不到就忽略） */
     idbGet("cd").then(function(blob){
