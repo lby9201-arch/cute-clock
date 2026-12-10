@@ -233,6 +233,36 @@
   .pets button span{font-size:25px; line-height:1}
   .pets button.on{border-color:#FFB08A;background:#FFF3EA;color:#C2663A;font-weight:600}
 
+
+  /* ---------- 定时（长计时）视觉 ---------- */
+  .clockmode .ring .prog{stroke-width:6; opacity:.5}
+  .clockmode .ring .track{stroke-dasharray:2 9; stroke-width:10}
+  .clockmode .readout{top:69%; font-size:16px; letter-spacing:.5px; font-weight:500; color:#8A7060}
+  .clockmode .readout.long{font-size:16px}
+  .trail{position:absolute; inset:0; pointer-events:none}
+  .trail .paw{
+    position:absolute; width:17px; height:14px; opacity:0;
+    transition:opacity .45s ease;
+  }
+  .trail .paw.on{opacity:1}
+  .trail .paw::before{
+    content:""; position:absolute; left:6px; top:6.5px; width:7.5px; height:6px;
+    border-radius:50%; background:#FFA36B;
+  }
+  .trail .paw::after{
+    content:""; position:absolute; left:6.5px; top:1.5px; width:3.6px; height:3.6px;
+    border-radius:50%; background:#FFA36B;
+    box-shadow:-4.8px 1.2px 0 #FFAE7C, 4.8px 1.2px 0 #FFAE7C;
+  }
+  .runner{
+    position:absolute; width:42px; height:42px; display:grid; place-items:center;
+    font-size:27px; line-height:1; transform:translate(-50%,-50%);
+    filter:drop-shadow(0 4px 6px rgba(180,120,90,.22));
+    transition:left .8s linear, top .8s linear;
+    pointer-events:none;
+  }
+  .runner span{display:block; animation:runbob .55s ease-in-out infinite}
+  @keyframes runbob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-3px) rotate(5deg)}}
   /* ---------- 设置 ---------- */
   .backdrop{
     position:fixed; inset:0; background:rgba(90,66,52,.22); backdrop-filter:blur(3px);
@@ -497,6 +527,8 @@
       </svg>
       </div>
 
+      <div class="trail" id="trail" hidden></div>
+      <div class="runner" id="runner" hidden><span id="runnerFace">🐻</span></div>
       <div class="readout" id="readout">--:--</div>
       <div class="done-label" id="doneLabel">时间到啦！</div>
       <div class="bubble" id="bubble">快啦～</div>
@@ -562,6 +594,7 @@
     <div class="seg" id="endSeg">
       <button data-v="box">八音盒</button>
       <label data-v="custom">我的歌<input class="vh" type="file" id="endFile" accept="audio/*"></label>
+      <button data-v="none">安静</button>
     </div>
     <div class="fileline">
       <label class="filebtn" for="endFile">选择音频</label>
@@ -645,7 +678,9 @@
       petSvg = $("#petSvg"), petPicker = $("#petPicker"), petWrap = $("#petWrap"),
       timeSheet = $("#timeSheet"), timeBackdrop = $("#timeBackdrop"),
       timeInput = $("#timeInput"), timeHint = $("#timeHint"),
-      countPanel = $("#countPanel"), clockPanel = $("#clockPanel"), minGrid = $("#minGrid");
+      countPanel = $("#countPanel"), clockPanel = $("#clockPanel"), minGrid = $("#minGrid"),
+      stageInner = $(".stage-inner"), trail = $("#trail"), runner = $("#runner"),
+      runnerFace = $("#runnerFace");
 
   var RING_C = 2 * Math.PI * 146;
   prog.style.strokeDasharray = RING_C;
@@ -792,6 +827,7 @@
   }
 
   function startEnd(){
+    if (S.end === "none") return;      /* 结束不出声，只做视觉庆祝 */
     var c = getAC(); if (!c) return;
     if (S.end === "custom" && !bufs.end) { /* 回退到八音盒 */ }
     endS.gain = c.createGain();
@@ -937,8 +973,58 @@
   }
 
   /* ---------------- 计时状态机 ---------------- */
-  var st = { mode:"idle", total:0, remain:0, endAt:0, lastMin:5, meta:null, preShown:false, endingAt:0, gen:0 };
+  var st = { mode:"idle", total:0, remain:0, endAt:0, lastMin:5, meta:null, preShown:false, endingAt:0, gen:0, clockVisual:false };
   var tickTimer = null;
+
+  var PET_EMOJI = { bear:"🐻", bunny:"🐰", cat:"🐱", dog:"🐶", panda:"🐼", fox:"🦊" };
+
+  function ringPos(f, r){
+    var deg = -90 + 360 * f;
+    var rad = deg * Math.PI / 180;
+    return { x: 50 + r * Math.cos(rad), y: 50 + r * Math.sin(rad), deg: deg + 90 };
+  }
+  function buildTrail(n){
+    trail.innerHTML = "";
+    for (var i = 0; i < n; i++){
+      var p = ringPos((i + 0.5) / n, 40.2);
+      var el = document.createElement("i");
+      el.className = "paw";
+      el.style.left = p.x + "%";
+      el.style.top = p.y + "%";
+      el.style.transform = "translate(-50%,-50%) rotate(" + p.deg + "deg)";
+      trail.appendChild(el);
+    }
+  }
+  function placeRunner(f){
+    var p = ringPos(f, 45.6);
+    runner.style.left = p.x + "%";
+    runner.style.top = p.y + "%";
+  }
+  function refreshClockVisual(){
+    var on = !!(st.meta && st.meta.type === "clock" && st.mode === "running" && st.remain > 600000);
+    if (on !== st.clockVisual){
+      st.clockVisual = on;
+      stageInner.classList.toggle("clockmode", on);
+      trail.hidden = !on;
+      runner.hidden = !on;
+    }
+    if (!on) return;
+    var p = 1 - st.remain / st.total;
+    placeRunner(p);
+    var paws = trail.children;
+    for (var i = 0; i < paws.length; i++){
+      if (p >= (i + 0.5) / paws.length) paws[i].classList.add("on");
+    }
+  }
+  function fmtLeftClock(ms){
+    if (ms >= 3600000) return Math.floor(ms/3600000) + " 小时 " + Math.floor((ms%3600000)/60000) + " 分";
+    if (ms >= 60000) return Math.floor(ms/60000) + " 分";
+    return Math.ceil(ms/1000) + " 秒";
+  }
+  function renderReadout(){
+    if (!S.digits){ setReadout("· · ·", true); return; }
+    setReadout(st.clockVisual ? "还剩 " + fmtLeftClock(st.remain) : fmtRemain(st.remain), false);
+  }
 
   function armMs(total, meta){
     unlock();
@@ -951,9 +1037,14 @@
     st.preShown = false;
     st.endAt = Date.now() + st.total;
     st.mode = "running";
+    st.clockVisual = false;
     setState("running");
-    setProgress(1);
-    setReadout(S.digits ? fmtRemain(st.remain) : "· · ·", !S.digits);
+    if (st.meta.type === "clock"){
+      buildTrail(Math.max(8, Math.min(14, Math.round(st.total / 600000))));
+    }
+    refreshClockVisual();
+    setProgress(st.clockVisual ? 0 : 1);
+    renderReadout();
     startBg();
     requestWakeLock();
     if (tickTimer) clearInterval(tickTimer);
@@ -971,9 +1062,9 @@
     if (st.mode !== "running") return;
     st.remain = st.endAt - Date.now();
     if (st.remain <= 0){ finish(); return; }
-    setProgress(st.remain / st.total);
-    if (S.digits) setReadout(fmtRemain(st.remain), false);
-    else setReadout(st.remain > 0 ? "· · ·" : "", true);
+    refreshClockVisual();
+    setProgress(st.clockVisual ? 1 - st.remain / st.total : st.remain / st.total);
+    renderReadout();
 
     if (S.pre && !st.preShown && st.total > 45000 && st.remain <= 30000){
       st.preShown = true;
@@ -987,7 +1078,7 @@
     st.mode = "paused";
     stopBg(0.4);
     setState("paused");
-    setReadout(fmtRemain(st.remain), false);
+    renderReadout();
   }
   function resume(){
     if (st.mode !== "paused") return;
@@ -1001,6 +1092,9 @@
   }
   function finish(){
     if (tickTimer){ clearInterval(tickTimer); tickTimer = null; }
+    st.clockVisual = false;
+    stageInner.classList.remove("clockmode");
+    trail.hidden = true; runner.hidden = true;
     if (S.end === "custom" && !bufs.end) toast("没找到那首歌，先用八音盒");
     var myGen = ++st.gen;
     st.mode = "ending";
@@ -1027,6 +1121,9 @@
   function toIdle(){
     stopAllAudio(0.5);
     if (tickTimer){ clearInterval(tickTimer); tickTimer = null; }
+    st.clockVisual = false;
+    stageInner.classList.remove("clockmode");
+    trail.hidden = true; runner.hidden = true;
     st.mode = "idle";
     st.remain = 0;
     setProgress(0);
@@ -1144,6 +1241,7 @@
 
   $("#testBtn").addEventListener("click", function(){
     unlock();
+    if (S.end === "none"){ toast("现在是安静模式，结束不出声"); return; }
     if (S.end === "custom" && !bufs.end) toast("还没选歌，先放八音盒");
     stopEnd(0.2);
     setTimeout(function(){
@@ -1211,6 +1309,7 @@
       shapes[i].classList.toggle("on", shapes[i].getAttribute("data-pet") === id);
     }
     petSvg.setAttribute("data-skin", id);
+    if (runnerFace) runnerFace.textContent = PET_EMOJI[id] || "🐻";
     S.pet = id;
     save();
     syncPetUI();
