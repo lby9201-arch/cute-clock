@@ -231,6 +231,13 @@
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
   }
   .pets button span{font-size:25px; line-height:1}
+  .pets-sep{grid-column:1/-1;font-size:11px;color:#B4A094;letter-spacing:1px;margin:8px 0 0;text-align:left}
+  .pets button.pup[data-pet="police"]{background:#F2F7FE}
+  .pets button.pup[data-pet="fire"]{background:#FEF3F0}
+  .pets button.pup[data-pet="sky"]{background:#FEF1F6}
+  .pets button.pup[data-pet="build"]{background:#FDF7E9}
+  .pets button.pup[data-pet="water"]{background:#F0FAFA}
+  .pets button.pup[data-pet="green"]{background:#F3F9EE}
   .pets button.on{border-color:#FFB08A;background:#FFF3EA;color:#C2663A;font-weight:600}
 
 
@@ -255,14 +262,24 @@
     box-shadow:-4.8px 1.2px 0 #FFAE7C, 4.8px 1.2px 0 #FFAE7C;
   }
   .runner{
-    position:absolute; width:42px; height:42px; display:grid; place-items:center;
-    font-size:27px; line-height:1; transform:translate(-50%,-50%);
+    position:absolute; width:48px; height:40px; transform:translate(-50%,-50%);
     filter:drop-shadow(0 4px 6px rgba(180,120,90,.22));
     transition:left .8s linear, top .8s linear;
     pointer-events:none;
   }
-  .runner span{display:block; animation:runbob .55s ease-in-out infinite}
-  @keyframes runbob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-3px) rotate(5deg)}}
+  .runner .mini{width:100%; height:100%; overflow:visible; display:block}
+  .runner .body,.runner .head{fill:var(--fur,#F7C09D)}
+  .runner .mini-legs rect,.runner .tail{fill:var(--fur2,#E8A578);stroke:var(--fur2,#E8A578)}
+  .runner .ears-round circle,.runner .ears-long ellipse,.runner .ears-pointy path{fill:var(--ear,#E8A578)}
+  .runner .ears-round,.runner .ears-long,.runner .ears-pointy{display:none}
+  .runner .mini[data-ear="round"] .ears-round,
+  .runner .mini[data-ear="long"] .ears-long,
+  .runner .mini[data-ear="pointy"] .ears-pointy{display:block}
+  .mini-legs rect{transform-box:fill-box; transform-origin:50% 0; animation:dashleg .42s ease-in-out infinite}
+  .mini-legs rect:nth-child(2){animation-delay:-.21s}
+  .mini-legs rect:nth-child(3){animation-delay:-.105s}
+  .mini-legs rect:nth-child(4){animation-delay:-.315s}
+  @keyframes dashleg{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
   /* ---------- 设置 ---------- */
   .backdrop{
     position:fixed; inset:0; background:rgba(90,66,52,.22); backdrop-filter:blur(3px);
@@ -377,6 +394,24 @@
             <stop offset="0" stop-color="#FF8E9E" stop-opacity=".55"/>
             <stop offset="100%" stop-color="#FF8E9E" stop-opacity="0"/>
           </radialGradient>
+          <radialGradient id="bodyPolice" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#D6E4F5"/><stop offset="52%" stop-color="#A9C4E4"/><stop offset="100%" stop-color="#7B9EC9"/>
+          </radialGradient>
+          <radialGradient id="bodyFire" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFD9CE"/><stop offset="52%" stop-color="#F4A08E"/><stop offset="100%" stop-color="#DE7A66"/>
+          </radialGradient>
+          <radialGradient id="bodySky" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFE3EC"/><stop offset="52%" stop-color="#FFC3D6"/><stop offset="100%" stop-color="#F291B4"/>
+          </radialGradient>
+          <radialGradient id="bodyBuild" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFEFC9"/><stop offset="52%" stop-color="#F2CF92"/><stop offset="100%" stop-color="#D9A45B"/>
+          </radialGradient>
+          <radialGradient id="bodyWater" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#D8F2F3"/><stop offset="52%" stop-color="#ABDDE0"/><stop offset="100%" stop-color="#6FBFC7"/>
+          </radialGradient>
+          <radialGradient id="bodyGreen" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#E2F2D4"/><stop offset="52%" stop-color="#C3DFA8"/><stop offset="100%" stop-color="#8FBF77"/>
+          </radialGradient>
         </defs>
 
         <!-- ===== 耳朵 ===== -->
@@ -413,6 +448,43 @@
           <path d="M74 100 L84 56 L128 84 Z" fill="#FFF0E2"/>
           <path d="M240 118 L226 36 L160 86 Z" fill="#EF8C4D" stroke="#EF8C4D" stroke-width="8" stroke-linejoin="round"/>
           <path d="M226 100 L216 56 L172 84 Z" fill="#FFF0E2"/>
+        </g>
+
+        <g class="pet-shape pet-ears" data-pet="police">
+          <path d="M68 118 L84 54 L142 86 Z" fill="#7B9EC9" stroke="#7B9EC9" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M80 102 L88 68 L126 88 Z" fill="#DCE8F7"/>
+          <path d="M232 118 L216 54 L158 86 Z" fill="#7B9EC9" stroke="#7B9EC9" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M220 102 L212 68 L174 88 Z" fill="#DCE8F7"/>
+        </g>
+        <g class="pet-shape pet-ears" data-pet="fire">
+          <path d="M68 118 L84 54 L142 86 Z" fill="#DE7A66" stroke="#DE7A66" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M80 102 L88 68 L126 88 Z" fill="#FFE9E2"/>
+          <path d="M232 118 L216 54 L158 86 Z" fill="#DE7A66" stroke="#DE7A66" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M220 102 L212 68 L174 88 Z" fill="#FFE9E2"/>
+        </g>
+        <g class="pet-shape pet-ears" data-pet="sky">
+          <path d="M68 118 L84 54 L142 86 Z" fill="#F291B4" stroke="#F291B4" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M80 102 L88 68 L126 88 Z" fill="#FFF0F5"/>
+          <path d="M232 118 L216 54 L158 86 Z" fill="#F291B4" stroke="#F291B4" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M220 102 L212 68 L174 88 Z" fill="#FFF0F5"/>
+        </g>
+        <g class="pet-shape pet-ears" data-pet="build">
+          <path d="M68 118 L84 54 L142 86 Z" fill="#D9A45B" stroke="#D9A45B" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M80 102 L88 68 L126 88 Z" fill="#FFF7E2"/>
+          <path d="M232 118 L216 54 L158 86 Z" fill="#D9A45B" stroke="#D9A45B" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M220 102 L212 68 L174 88 Z" fill="#FFF7E2"/>
+        </g>
+        <g class="pet-shape pet-ears" data-pet="water">
+          <path d="M68 118 L84 54 L142 86 Z" fill="#6FBFC7" stroke="#6FBFC7" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M80 102 L88 68 L126 88 Z" fill="#EDF9FA"/>
+          <path d="M232 118 L216 54 L158 86 Z" fill="#6FBFC7" stroke="#6FBFC7" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M220 102 L212 68 L174 88 Z" fill="#EDF9FA"/>
+        </g>
+        <g class="pet-shape pet-ears" data-pet="green">
+          <path d="M68 118 L84 54 L142 86 Z" fill="#8FBF77" stroke="#8FBF77" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M80 102 L88 68 L126 88 Z" fill="#F1F9E7"/>
+          <path d="M232 118 L216 54 L158 86 Z" fill="#8FBF77" stroke="#8FBF77" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M220 102 L212 68 L174 88 Z" fill="#F1F9E7"/>
         </g>
 
         <!-- ===== 身体 ===== -->
@@ -471,6 +543,43 @@
           <path d="M96 146 q-18 20 -8 34 q12 -6 14 -18z" fill="#FFF6EC" opacity=".8"/>
           <path d="M204 146 q18 20 8 34 q-12 -6 -14 -18z" fill="#FFF6EC" opacity=".8"/>
         </g>
+        <g class="pet-shape pet-body" data-pet="police">
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyPolice)"/>
+          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFFDF8" opacity=".96"/>
+          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".55"/>
+          <g transform="translate(150,44)"><path d="M-36 12 q0 -24 36 -24 q36 0 36 24 q0 5 -7 5 l-58 0 q-7 0 -7 -5z" fill="#2F4E7A"/><path d="M-40 12 q40 11 80 0 q0 9 -40 9 q-40 0 -40 -9z" fill="#223B60"/><circle cx="0" cy="-5" r="4.5" fill="#FFD166"/></g>
+        </g>
+        <g class="pet-shape pet-body" data-pet="fire">
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyFire)"/>
+          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFFDF8" opacity=".96"/>
+          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".55"/>
+          <g transform="translate(150,44)"><path d="M-38 10 q0 -26 38 -26 q38 0 38 26 q0 6 -8 6 l-60 0 q-8 0 -8 -6z" fill="#E0563F"/><path d="M-44 12 q44 12 88 0 q0 9 -44 9 q-44 0 -44 -9z" fill="#C4452F"/><path d="M0 -7 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#FFD166"/></g>
+        </g>
+        <g class="pet-shape pet-body" data-pet="sky">
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodySky)"/>
+          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFFDF8" opacity=".96"/>
+          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".55"/>
+          <g transform="translate(150,44)"><path d="M-34 12 q0 -22 34 -22 q34 0 34 22 q0 6 -10 6 l-48 0 q-10 0 -10 -6z" fill="#F291B4"/><circle cx="-15" cy="7" r="8" fill="#FFF6FA" stroke="#D96A93" stroke-width="3"/><circle cx="15" cy="7" r="8" fill="#FFF6FA" stroke="#D96A93" stroke-width="3"/><path d="M-6 7 h12" stroke="#D96A93" stroke-width="3"/></g>
+        </g>
+        <g class="pet-shape pet-body" data-pet="build">
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyBuild)"/>
+          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFFDF8" opacity=".96"/>
+          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".55"/>
+          <g transform="translate(150,44)"><path d="M-38 12 q0 -26 38 -26 q38 0 38 26z" fill="#FFC94D"/><path d="M-44 12 q44 8 88 0 q0 8 -44 8 q-44 0 -44 -8z" fill="#F0B32E"/><rect x="-3" y="-14" width="6" height="16" rx="3" fill="#E0A21E"/></g>
+        </g>
+        <g class="pet-shape pet-body" data-pet="water">
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyWater)"/>
+          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFFDF8" opacity=".96"/>
+          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".55"/>
+          <g transform="translate(150,44)"><path d="M-30 10 q0 -20 30 -20 q30 0 30 20 q0 6 -8 6 l-44 0 q-8 0 -8 -6z" fill="#FFFFFF"/><rect x="-34" y="8" width="68" height="7" rx="3.5" fill="#5FA9C9"/><circle cx="0" cy="-2" r="3" fill="#5FA9C9"/></g>
+        </g>
+        <g class="pet-shape pet-body" data-pet="green">
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyGreen)"/>
+          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFFDF8" opacity=".96"/>
+          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".55"/>
+          <g transform="translate(150,44)"><path d="M-34 10 q0 -22 34 -22 q34 0 34 22 q0 6 -8 6 l-52 0 q-8 0 -8 -6z" fill="#8FBF77"/><path d="M16 -10 q16 -10 24 -1 q-12 11 -24 1z" fill="#7FC98F"/><path d="M16 -10 l18 4" stroke="#5E9B60" stroke-width="2.5"/></g>
+        </g>
+
         <g class="pet-shape panda-eye" data-pet="panda">
           <ellipse cx="112" cy="157" rx="17" ry="21" transform="rotate(-12 112 157)" fill="#FFFFFF"/>
           <ellipse cx="188" cy="157" rx="17" ry="21" transform="rotate(12 188 157)" fill="#FFFFFF"/>
@@ -528,7 +637,31 @@
       </div>
 
       <div class="trail" id="trail" hidden></div>
-      <div class="runner" id="runner" hidden><span id="runnerFace">🐻</span></div>
+      <div class="runner" id="runner" hidden>
+        <svg class="mini" viewBox="0 0 100 84" aria-hidden="true">
+          <g class="ears-round">
+            <circle cx="62" cy="13" r="8.5"/><circle cx="90" cy="13" r="8.5"/>
+          </g>
+          <g class="ears-long">
+            <ellipse cx="64" cy="4" rx="5" ry="13"/><ellipse cx="88" cy="4" rx="5" ry="13"/>
+          </g>
+          <g class="ears-pointy">
+            <path d="M56 18 L60 1 L73 12 Z"/><path d="M96 18 L92 1 L79 12 Z"/>
+          </g>
+          <path class="tail" d="M20 34 q-13 -8 -15 3" fill="none" stroke-width="5" stroke-linecap="round"/>
+          <g class="mini-legs">
+            <rect x="27" y="50" width="7" height="20" rx="3.5"/>
+            <rect x="39" y="50" width="7" height="20" rx="3.5"/>
+            <rect x="57" y="50" width="7" height="20" rx="3.5"/>
+            <rect x="69" y="50" width="7" height="20" rx="3.5"/>
+          </g>
+          <ellipse class="body" cx="46" cy="40" rx="27" ry="17"/>
+          <circle class="head" cx="76" cy="30" r="17"/>
+          <circle cx="70" cy="27" r="2.2" fill="#4A3830"/>
+          <circle cx="82" cy="27" r="2.2" fill="#4A3830"/>
+          <ellipse cx="76" cy="34" rx="2.6" ry="2" fill="#7A5A4A"/>
+        </svg>
+      </div>
       <div class="readout" id="readout">--:--</div>
       <div class="done-label" id="doneLabel">时间到啦！</div>
       <div class="bubble" id="bubble">快啦～</div>
@@ -573,6 +706,13 @@
       <button data-pet="dog"><span>🐶</span>柴犬</button>
       <button data-pet="panda"><span>🐼</span>熊猫</button>
       <button data-pet="fox"><span>🦊</span>小狐狸</button>
+      <div class="pets-sep">救援小狗队</div>
+      <button data-pet="police" class="pup"><span>🐶</span>警长</button>
+      <button data-pet="fire" class="pup"><span>🐶</span>火火</button>
+      <button data-pet="sky" class="pup"><span>🐶</span>飞飞</button>
+      <button data-pet="build" class="pup"><span>🐶</span>大力</button>
+      <button data-pet="water" class="pup"><span>🐶</span>浪花</button>
+      <button data-pet="green" class="pup"><span>🐶</span>绿宝</button>
     </div>
   </div>
 
@@ -679,8 +819,7 @@
       timeSheet = $("#timeSheet"), timeBackdrop = $("#timeBackdrop"),
       timeInput = $("#timeInput"), timeHint = $("#timeHint"),
       countPanel = $("#countPanel"), clockPanel = $("#clockPanel"), minGrid = $("#minGrid"),
-      stageInner = $(".stage-inner"), trail = $("#trail"), runner = $("#runner"),
-      runnerFace = $("#runnerFace");
+      stageInner = $(".stage-inner"), trail = $("#trail"), runner = $("#runner");
 
   var RING_C = 2 * Math.PI * 146;
   prog.style.strokeDasharray = RING_C;
@@ -976,7 +1115,28 @@
   var st = { mode:"idle", total:0, remain:0, endAt:0, lastMin:5, meta:null, preShown:false, endingAt:0, gen:0, clockVisual:false };
   var tickTimer = null;
 
-  var PET_EMOJI = { bear:"🐻", bunny:"🐰", cat:"🐱", dog:"🐶", panda:"🐼", fox:"🦊" };
+  var PET_LOOK = {
+    bear:  { fur:"#F7C09D", fur2:"#E8A578", ear:"round" },
+    bunny: { fur:"#F8EAE2", fur2:"#DCC1B3", ear:"long" },
+    cat:   { fur:"#F3DCC2", fur2:"#DFBB99", ear:"pointy" },
+    dog:   { fur:"#F4C382", fur2:"#DFA255", ear:"pointy" },
+    panda: { fur:"#FFFFFF", fur2:"#3E2F2A", ear:"round" },
+    fox:   { fur:"#FFB47E", fur2:"#EC8340", ear:"pointy" },
+    police:{ fur:"#A9C4E4", fur2:"#6E93C4", ear:"pointy" },
+    fire:  { fur:"#F4A08E", fur2:"#DB715C", ear:"pointy" },
+    sky:   { fur:"#FFC3D6", fur2:"#E97BA1", ear:"pointy" },
+    build: { fur:"#F2CF92", fur2:"#D3A056", ear:"pointy" },
+    water: { fur:"#ABDDE0", fur2:"#63B2BB", ear:"pointy" },
+    green: { fur:"#C3DFA8", fur2:"#82B96A", ear:"pointy" }
+  };
+  function applyRunnerLook(id){
+    var L = PET_LOOK[id] || PET_LOOK.bear;
+    runner.style.setProperty("--fur", L.fur);
+    runner.style.setProperty("--fur2", L.fur2);
+    runner.style.setProperty("--ear", L.fur2);
+    var m = runner.querySelector(".mini");
+    if (m) m.setAttribute("data-ear", L.ear);
+  }
 
   function ringPos(f, r){
     var deg = -90 + 360 * f;
@@ -999,6 +1159,8 @@
     var p = ringPos(f, 45.6);
     runner.style.left = p.x + "%";
     runner.style.top = p.y + "%";
+    var flip = (f > 0.25 && f < 0.75) ? -1 : 1;
+    runner.style.transform = "translate(-50%,-50%) scaleX(" + flip + ")";
   }
   function refreshClockVisual(){
     var on = !!(st.meta && st.meta.type === "clock" && st.mode === "running" && st.remain > 600000);
@@ -1309,7 +1471,7 @@
       shapes[i].classList.toggle("on", shapes[i].getAttribute("data-pet") === id);
     }
     petSvg.setAttribute("data-skin", id);
-    if (runnerFace) runnerFace.textContent = PET_EMOJI[id] || "🐻";
+    applyRunnerLook(id);
     S.pet = id;
     save();
     syncPetUI();
