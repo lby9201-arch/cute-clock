@@ -226,18 +226,20 @@
   /* ---------- 形象选择 ---------- */
   .pets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 6px}
   .pets button,.pets label{
+    position:relative;
     height:66px; border-radius:16px; border:2px solid transparent; background:#fff;
     color:#8A6A5C; font-size:12px; font-weight:500; cursor:pointer;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
   }
   .pets button span,.pets label span{font-size:25px; line-height:1}
+  .pets .sw{position:absolute;top:9px;right:9px;width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
   .pets-sep{grid-column:1/-1;font-size:11px;color:#B4A094;letter-spacing:1px;margin:8px 0 0;text-align:left}
-  .pets button.pup[data-pet="police"]{background:#F2F7FE}
-  .pets button.pup[data-pet="fire"]{background:#FEF3F0}
-  .pets button.pup[data-pet="sky"]{background:#FEF1F6}
-  .pets button.pup[data-pet="build"]{background:#FDF7E9}
-  .pets button.pup[data-pet="water"]{background:#F0FAFA}
-  .pets button.pup[data-pet="green"]{background:#F3F9EE}
+  .pets button.catv[data-pet="cat_tabby"]{background:#FFF1DD}
+  .pets button.catv[data-pet="cat_tuxedo"]{background:#F2EFED}
+  .pets button.catv[data-pet="cat_calico"]{background:#FFF0E7}
+  .pets button.catv[data-pet="cat_ragdoll"]{background:#FBF0EA}
+  .pets button.catv[data-pet="cat_blue"]{background:#EAF2F9}
+  .pets button.catv[data-pet="cat_black"]{background:#EEEAEC}
   .pets button.on,.pets label.on{border-color:#FFB08A;background:#FFF3EA;color:#C2663A;font-weight:600}
 
 
@@ -428,23 +430,23 @@
             <stop offset="0" stop-color="#FF8E9E" stop-opacity=".55"/>
             <stop offset="100%" stop-color="#FF8E9E" stop-opacity="0"/>
           </radialGradient>
-          <radialGradient id="bodyPolice" cx="32%" cy="22%" r="86%">
-            <stop offset="0" stop-color="#D6E4F5"/><stop offset="52%" stop-color="#A9C4E4"/><stop offset="100%" stop-color="#7B9EC9"/>
+          <radialGradient id="bodyCatTabby" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFF0DA"/><stop offset="52%" stop-color="#FFC98A"/><stop offset="100%" stop-color="#E89A55"/>
           </radialGradient>
-          <radialGradient id="bodyFire" cx="32%" cy="22%" r="86%">
-            <stop offset="0" stop-color="#FFD9CE"/><stop offset="52%" stop-color="#F4A08E"/><stop offset="100%" stop-color="#DE7A66"/>
+          <radialGradient id="bodyCatTuxedo" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#F8F4F0"/><stop offset="100%" stop-color="#E4DAD4"/>
           </radialGradient>
-          <radialGradient id="bodySky" cx="32%" cy="22%" r="86%">
-            <stop offset="0" stop-color="#FFE3EC"/><stop offset="52%" stop-color="#FFC3D6"/><stop offset="100%" stop-color="#F291B4"/>
+          <radialGradient id="bodyCatCalico" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#FAF4EE"/><stop offset="100%" stop-color="#E8DDD4"/>
           </radialGradient>
-          <radialGradient id="bodyBuild" cx="32%" cy="22%" r="86%">
-            <stop offset="0" stop-color="#FFEFC9"/><stop offset="52%" stop-color="#F2CF92"/><stop offset="100%" stop-color="#D9A45B"/>
+          <radialGradient id="bodyCatRagdoll" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#FFFBF7"/><stop offset="52%" stop-color="#F6EAE2"/><stop offset="100%" stop-color="#DCC7B9"/>
           </radialGradient>
-          <radialGradient id="bodyWater" cx="32%" cy="22%" r="86%">
-            <stop offset="0" stop-color="#D8F2F3"/><stop offset="52%" stop-color="#ABDDE0"/><stop offset="100%" stop-color="#6FBFC7"/>
+          <radialGradient id="bodyCatBlue" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#EDF3F7"/><stop offset="52%" stop-color="#C6D3DE"/><stop offset="100%" stop-color="#96ABBE"/>
           </radialGradient>
-          <radialGradient id="bodyGreen" cx="32%" cy="22%" r="86%">
-            <stop offset="0" stop-color="#E2F2D4"/><stop offset="52%" stop-color="#C3DFA8"/><stop offset="100%" stop-color="#8FBF77"/>
+          <radialGradient id="bodyCatBlack" cx="32%" cy="22%" r="86%">
+            <stop offset="0" stop-color="#6E6068"/><stop offset="52%" stop-color="#4B3F47"/><stop offset="100%" stop-color="#332A31"/>
           </radialGradient>
         </defs>
 
@@ -484,41 +486,41 @@
           <path d="M226 100 L216 56 L172 84 Z" fill="#FFF0E2"/>
         </g>
 
-        <g class="pet-shape pet-ears" data-pet="police">
-          <path d="M68 118 L84 54 L142 86 Z" fill="#7B9EC9" stroke="#7B9EC9" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M80 102 L88 68 L126 88 Z" fill="#DCE8F7"/>
-          <path d="M232 118 L216 54 L158 86 Z" fill="#7B9EC9" stroke="#7B9EC9" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M220 102 L212 68 L174 88 Z" fill="#DCE8F7"/>
+        <g class="pet-shape pet-ears" data-pet="cat_tabby">
+          <path d="M66 122 L80 46 L138 84 Z" fill="#F2A65A" stroke="#F2A65A" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M78 106 L85 64 L123 87 Z" fill="#FFC3C9"/>
+          <path d="M234 122 L220 46 L162 84 Z" fill="#F2A65A" stroke="#F2A65A" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M222 106 L215 64 L177 87 Z" fill="#FFC3C9"/>
         </g>
-        <g class="pet-shape pet-ears" data-pet="fire">
-          <path d="M68 118 L84 54 L142 86 Z" fill="#DE7A66" stroke="#DE7A66" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M80 102 L88 68 L126 88 Z" fill="#FFE9E2"/>
-          <path d="M232 118 L216 54 L158 86 Z" fill="#DE7A66" stroke="#DE7A66" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M220 102 L212 68 L174 88 Z" fill="#FFE9E2"/>
+        <g class="pet-shape pet-ears" data-pet="cat_tuxedo">
+          <path d="M66 122 L80 46 L138 84 Z" fill="#3E2F2A" stroke="#3E2F2A" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M78 106 L85 64 L123 87 Z" fill="#FFC3C9"/>
+          <path d="M234 122 L220 46 L162 84 Z" fill="#3E2F2A" stroke="#3E2F2A" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M222 106 L215 64 L177 87 Z" fill="#FFC3C9"/>
         </g>
-        <g class="pet-shape pet-ears" data-pet="sky">
-          <path d="M68 118 L84 54 L142 86 Z" fill="#F291B4" stroke="#F291B4" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M80 102 L88 68 L126 88 Z" fill="#FFF0F5"/>
-          <path d="M232 118 L216 54 L158 86 Z" fill="#F291B4" stroke="#F291B4" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M220 102 L212 68 L174 88 Z" fill="#FFF0F5"/>
+        <g class="pet-shape pet-ears" data-pet="cat_calico">
+          <path d="M66 122 L80 46 L138 84 Z" fill="#E89A55" stroke="#E89A55" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M78 106 L85 64 L123 87 Z" fill="#FFC3C9"/>
+          <path d="M234 122 L220 46 L162 84 Z" fill="#3E2F2A" stroke="#3E2F2A" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M222 106 L215 64 L177 87 Z" fill="#FFC3C9"/>
         </g>
-        <g class="pet-shape pet-ears" data-pet="build">
-          <path d="M68 118 L84 54 L142 86 Z" fill="#D9A45B" stroke="#D9A45B" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M80 102 L88 68 L126 88 Z" fill="#FFF7E2"/>
-          <path d="M232 118 L216 54 L158 86 Z" fill="#D9A45B" stroke="#D9A45B" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M220 102 L212 68 L174 88 Z" fill="#FFF7E2"/>
+        <g class="pet-shape pet-ears" data-pet="cat_ragdoll">
+          <path d="M66 122 L80 46 L138 84 Z" fill="#D3BBAE" stroke="#D3BBAE" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M78 106 L85 64 L123 87 Z" fill="#FFC3C9"/>
+          <path d="M234 122 L220 46 L162 84 Z" fill="#D3BBAE" stroke="#D3BBAE" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M222 106 L215 64 L177 87 Z" fill="#FFC3C9"/>
         </g>
-        <g class="pet-shape pet-ears" data-pet="water">
-          <path d="M68 118 L84 54 L142 86 Z" fill="#6FBFC7" stroke="#6FBFC7" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M80 102 L88 68 L126 88 Z" fill="#EDF9FA"/>
-          <path d="M232 118 L216 54 L158 86 Z" fill="#6FBFC7" stroke="#6FBFC7" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M220 102 L212 68 L174 88 Z" fill="#EDF9FA"/>
+        <g class="pet-shape pet-ears" data-pet="cat_blue">
+          <path d="M66 122 L80 46 L138 84 Z" fill="#A9BCCB" stroke="#A9BCCB" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M78 106 L85 64 L123 87 Z" fill="#FFC3C9"/>
+          <path d="M234 122 L220 46 L162 84 Z" fill="#A9BCCB" stroke="#A9BCCB" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M222 106 L215 64 L177 87 Z" fill="#FFC3C9"/>
         </g>
-        <g class="pet-shape pet-ears" data-pet="green">
-          <path d="M68 118 L84 54 L142 86 Z" fill="#8FBF77" stroke="#8FBF77" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M80 102 L88 68 L126 88 Z" fill="#F1F9E7"/>
-          <path d="M232 118 L216 54 L158 86 Z" fill="#8FBF77" stroke="#8FBF77" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M220 102 L212 68 L174 88 Z" fill="#F1F9E7"/>
+        <g class="pet-shape pet-ears" data-pet="cat_black">
+          <path d="M66 122 L80 46 L138 84 Z" fill="#3A2F35" stroke="#3A2F35" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M78 106 L85 64 L123 87 Z" fill="#FFC3C9"/>
+          <path d="M234 122 L220 46 L162 84 Z" fill="#3A2F35" stroke="#3A2F35" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M222 106 L215 64 L177 87 Z" fill="#FFC3C9"/>
         </g>
 
         <!-- ===== 身体 ===== -->
@@ -577,41 +579,41 @@
           <path d="M96 146 q-18 20 -8 34 q12 -6 14 -18z" fill="#FFF6EC" opacity=".8"/>
           <path d="M204 146 q18 20 8 34 q-12 -6 -14 -18z" fill="#FFF6EC" opacity=".8"/>
         </g>
-        <g class="pet-shape pet-body" data-pet="police">
-          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyPolice)"/>
-          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFFDF8" opacity=".96"/>
-          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".55"/>
-          <g transform="translate(150,44)"><path d="M-36 12 q0 -24 36 -24 q36 0 36 24 q0 5 -7 5 l-58 0 q-7 0 -7 -5z" fill="#2F4E7A"/><path d="M-40 12 q40 11 80 0 q0 9 -40 9 q-40 0 -40 -9z" fill="#223B60"/><circle cx="0" cy="-5" r="4.5" fill="#FFD166"/></g>
+        <g class="pet-shape pet-body" data-pet="cat_tabby">
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyCatTabby)"/><g stroke="#D98B45" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75"><path d="M126 108 q8 6 4 14"/><path d="M144 104 q0 8 0 16"/><path d="M162 106 q-7 6 -4 14"/><path d="M176 110 q6 6 3 12"/><path d="M92 172 q-14 7 -16 17"/><path d="M208 172 q14 7 16 17"/></g><g stroke="#C9A18E" stroke-width="2.6" stroke-linecap="round" opacity=".42">
+            <path d="M92 178 L50 170"/><path d="M92 188 L48 188"/><path d="M92 198 L52 207"/>
+            <path d="M208 178 L250 170"/><path d="M208 188 L252 188"/><path d="M208 198 L248 207"/>
+          </g><ellipse cx="150" cy="200" rx="52" ry="34" fill="#FFF6E8" opacity=".9"/>
         </g>
-        <g class="pet-shape pet-body" data-pet="fire">
-          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyFire)"/>
-          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFFDF8" opacity=".96"/>
-          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".55"/>
-          <g transform="translate(150,44)"><path d="M-38 10 q0 -26 38 -26 q38 0 38 26 q0 6 -8 6 l-60 0 q-8 0 -8 -6z" fill="#E0563F"/><path d="M-44 12 q44 12 88 0 q0 9 -44 9 q-44 0 -44 -9z" fill="#C4452F"/><path d="M0 -7 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#FFD166"/></g>
+        <g class="pet-shape pet-body" data-pet="cat_tuxedo">
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyCatTuxedo)"/><ellipse cx="150" cy="202" rx="56" ry="38" fill="#FFFFFF" opacity=".95"/><g stroke="#B9A99E" stroke-width="2.6" stroke-linecap="round" opacity=".42">
+            <path d="M92 178 L50 170"/><path d="M92 188 L48 188"/><path d="M92 198 L52 207"/>
+            <path d="M208 178 L250 170"/><path d="M208 188 L252 188"/><path d="M208 198 L248 207"/>
+          </g><path d="M58 116 q10 -64 92 -64 q82 0 92 64 q-40 -28 -92 -28 q-52 0 -92 28z" fill="#3E2F2A"/>
         </g>
-        <g class="pet-shape pet-body" data-pet="sky">
-          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodySky)"/>
-          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFFDF8" opacity=".96"/>
-          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".55"/>
-          <g transform="translate(150,44)"><path d="M-34 12 q0 -22 34 -22 q34 0 34 22 q0 6 -10 6 l-48 0 q-10 0 -10 -6z" fill="#F291B4"/><circle cx="-15" cy="7" r="8" fill="#FFF6FA" stroke="#D96A93" stroke-width="3"/><circle cx="15" cy="7" r="8" fill="#FFF6FA" stroke="#D96A93" stroke-width="3"/><path d="M-6 7 h12" stroke="#D96A93" stroke-width="3"/></g>
+        <g class="pet-shape pet-body" data-pet="cat_calico">
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyCatCalico)"/><g stroke="#C9A18E" stroke-width="2.6" stroke-linecap="round" opacity=".42">
+            <path d="M92 178 L50 170"/><path d="M92 188 L48 188"/><path d="M92 198 L52 207"/>
+            <path d="M208 178 L250 170"/><path d="M208 188 L252 188"/><path d="M208 198 L248 207"/>
+          </g><ellipse cx="150" cy="202" rx="56" ry="38" fill="#FFFFFF" opacity=".95"/><ellipse cx="92" cy="104" rx="30" ry="22" transform="rotate(-16 92 104)" fill="#E89A55" opacity=".95"/><ellipse cx="210" cy="94" rx="26" ry="20" transform="rotate(14 210 94)" fill="#3E2F2A" opacity=".95"/>
         </g>
-        <g class="pet-shape pet-body" data-pet="build">
-          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyBuild)"/>
-          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFFDF8" opacity=".96"/>
-          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".55"/>
-          <g transform="translate(150,44)"><path d="M-38 12 q0 -26 38 -26 q38 0 38 26z" fill="#FFC94D"/><path d="M-44 12 q44 8 88 0 q0 8 -44 8 q-44 0 -44 -8z" fill="#F0B32E"/><rect x="-3" y="-14" width="6" height="16" rx="3" fill="#E0A21E"/></g>
+        <g class="pet-shape pet-body" data-pet="cat_ragdoll">
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyCatRagdoll)"/><ellipse cx="112" cy="150" rx="34" ry="34" fill="#D9C2B6" opacity=".45"/><ellipse cx="188" cy="150" rx="34" ry="34" fill="#D9C2B6" opacity=".45"/><g stroke="#C9B3A6" stroke-width="2.6" stroke-linecap="round" opacity=".42">
+            <path d="M92 178 L50 170"/><path d="M92 188 L48 188"/><path d="M92 198 L52 207"/>
+            <path d="M208 178 L250 170"/><path d="M208 188 L252 188"/><path d="M208 198 L248 207"/>
+          </g><ellipse cx="150" cy="202" rx="58" ry="38" fill="#FFFFFF" opacity=".82"/>
         </g>
-        <g class="pet-shape pet-body" data-pet="water">
-          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyWater)"/>
-          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFFDF8" opacity=".96"/>
-          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".55"/>
-          <g transform="translate(150,44)"><path d="M-30 10 q0 -20 30 -20 q30 0 30 20 q0 6 -8 6 l-44 0 q-8 0 -8 -6z" fill="#FFFFFF"/><rect x="-34" y="8" width="68" height="7" rx="3.5" fill="#5FA9C9"/><circle cx="0" cy="-2" r="3" fill="#5FA9C9"/></g>
+        <g class="pet-shape pet-body" data-pet="cat_blue">
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyCatBlue)"/><g stroke="#8FA5B6" stroke-width="2.6" stroke-linecap="round" opacity=".42">
+            <path d="M92 178 L50 170"/><path d="M92 188 L48 188"/><path d="M92 198 L52 207"/>
+            <path d="M208 178 L250 170"/><path d="M208 188 L252 188"/><path d="M208 198 L248 207"/>
+          </g><ellipse cx="150" cy="200" rx="50" ry="32" fill="#E8F0F5" opacity=".5"/>
         </g>
-        <g class="pet-shape pet-body" data-pet="green">
-          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyGreen)"/>
-          <ellipse cx="150" cy="203" rx="58" ry="41" fill="#FFFDF8" opacity=".96"/>
-          <ellipse cx="150" cy="204" rx="45" ry="28" fill="#FFFFFF" opacity=".55"/>
-          <g transform="translate(150,44)"><path d="M-34 10 q0 -22 34 -22 q34 0 34 22 q0 6 -8 6 l-52 0 q-8 0 -8 -6z" fill="#8FBF77"/><path d="M16 -10 q16 -10 24 -1 q-12 11 -24 1z" fill="#7FC98F"/><path d="M16 -10 l18 4" stroke="#5E9B60" stroke-width="2.5"/></g>
+        <g class="pet-shape pet-body" data-pet="cat_black">
+          <ellipse cx="150" cy="164" rx="108" ry="99" fill="url(#bodyCatBlack)"/><g stroke="#D8CCC6" stroke-width="2.6" stroke-linecap="round" opacity=".42">
+            <path d="M92 178 L50 170"/><path d="M92 188 L48 188"/><path d="M92 198 L52 207"/>
+            <path d="M208 178 L250 170"/><path d="M208 188 L252 188"/><path d="M208 198 L248 207"/>
+          </g><ellipse cx="150" cy="202" rx="54" ry="36" fill="#FFF6EE" opacity=".95"/>
         </g>
 
         <g class="pet-shape panda-eye" data-pet="panda">
@@ -623,7 +625,7 @@
         <ellipse cx="78" cy="192" rx="21" ry="12" fill="url(#blush)"/>
         <ellipse cx="222" cy="192" rx="21" ry="12" fill="url(#blush)"/>
 
-        <ellipse cx="150" cy="186" rx="6" ry="4.5" fill="#7A5A4A"/>
+        <ellipse class="face-nose" cx="150" cy="186" rx="6" ry="4.5" fill="#7A5A4A"/>
 
         <g class="eyes-sleep">
           <path d="M98 160 q14 12 28 0" fill="none" stroke="#5B463B" stroke-width="5.5" stroke-linecap="round"/>
@@ -742,13 +744,13 @@
       <button data-pet="dog"><span>🐶</span>柴犬</button>
       <button data-pet="panda"><span>🐼</span>熊猫</button>
       <button data-pet="fox"><span>🦊</span>小狐狸</button>
-      <div class="pets-sep">救援小狗队</div>
-      <button data-pet="police" class="pup"><span>🐶</span>警长</button>
-      <button data-pet="fire" class="pup"><span>🐶</span>火火</button>
-      <button data-pet="sky" class="pup"><span>🐶</span>飞飞</button>
-      <button data-pet="build" class="pup"><span>🐶</span>大力</button>
-      <button data-pet="water" class="pup"><span>🐶</span>浪花</button>
-      <button data-pet="green" class="pup"><span>🐶</span>绿宝</button>
+      <div class="pets-sep">猫猫家族</div>
+      <button data-pet="cat_tabby" class="catv"><span>🐱</span>橘猫<i class="sw" style="background:#F2A65A"></i></button>
+      <button data-pet="cat_tuxedo" class="catv"><span>🐱</span>奶牛猫<i class="sw" style="background:#3E2F2A"></i></button>
+      <button data-pet="cat_calico" class="catv"><span>🐱</span>三花<i class="sw" style="background:#E89A55"></i></button>
+      <button data-pet="cat_ragdoll" class="catv"><span>🐱</span>布偶<i class="sw" style="background:#D3BBAE"></i></button>
+      <button data-pet="cat_blue" class="catv"><span>🐱</span>蓝猫<i class="sw" style="background:#A9BCCB"></i></button>
+      <button data-pet="cat_black" class="catv"><span>🐱</span>黑猫<i class="sw" style="background:#332E34"></i></button>
       <label data-pet="custom" id="customPick"><span>🖼️</span>我的图片<input class="vh" type="file" id="avatarFile" accept="image/*"></label>
     </div>
   </div>
@@ -1183,12 +1185,13 @@
     dog:   { fur:"#F4C382", fur2:"#DFA255", ear:"pointy" },
     panda: { fur:"#FFFFFF", fur2:"#3E2F2A", ear:"round" },
     fox:   { fur:"#FFB47E", fur2:"#EC8340", ear:"pointy" },
-    police:{ fur:"#A9C4E4", fur2:"#6E93C4", ear:"pointy" },
-    fire:  { fur:"#F4A08E", fur2:"#DB715C", ear:"pointy" },
-    sky:   { fur:"#FFC3D6", fur2:"#E97BA1", ear:"pointy" },
-    build: { fur:"#F2CF92", fur2:"#D3A056", ear:"pointy" },
-    water: { fur:"#ABDDE0", fur2:"#63B2BB", ear:"pointy" },
-    green: { fur:"#C3DFA8", fur2:"#82B96A", ear:"pointy" }
+    green: { fur:"#C3DFA8", fur2:"#82B96A", ear:"pointy" },
+    cat_tabby:{ fur:"#F4B36B", fur2:"#DE8F3F", ear:"pointy" },
+    cat_tuxedo:{ fur:"#FFFFFF", fur2:"#3E2F2A", ear:"pointy" },
+    cat_calico:{ fur:"#FFFFFF", fur2:"#E89A55", ear:"pointy" },
+    cat_ragdoll:{ fur:"#F7E9DF", fur2:"#C9B0A2", ear:"pointy" },
+    cat_blue:{ fur:"#C2D0DC", fur2:"#93A9BC", ear:"pointy" },
+    cat_black:{ fur:"#5A4F55", fur2:"#332A31", ear:"pointy" },
   };
   function applyRunnerLook(id){
     var L = PET_LOOK[id] || PET_LOOK.bear;
